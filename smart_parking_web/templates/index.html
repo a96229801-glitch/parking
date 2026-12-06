@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">SMART PARKING · SIMPLE & SECURE</span>
+    <h1>Find your space.<br><em>Park with ease.</em></h1>
+    <p>Book a parking slot, manage memberships and keep every parking payment organised.</p>
+    <div class="actions"><a class="btn primary" href="{{ url_for('book') }}">Book a slot →</a><a class="btn secondary" href="{{ url_for('register') }}">Register vehicle</a></div>
+  </div>
+  <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="car-emoji">🚘</div><div class="art-label">YOUR SPACE<br><b>IS WAITING</b></div></div>
+</section>
+<section class="stats">
+  <div class="stat-card"><span class="stat-icon green">✓</span><div><strong>{{ available }}</strong><small>Available slots</small></div></div>
+  <div class="stat-card"><span class="stat-icon orange">▣</span><div><strong>{{ occupied }}</strong><small>Occupied slots</small></div></div>
+  <div class="stat-card"><span class="stat-icon blue">24</span><div><strong>7 days</strong><small>Weekly access</small></div></div>
+</section>
+<section class="section-heading"><div><span class="eyebrow">HOW IT WORKS</span><h2>Parking made simple</h2></div></section>
+<div class="feature-grid">
+  <article class="feature"><span>01</span><h3>Register</h3><p>Add your name, phone number and vehicle details.</p></article>
+  <article class="feature"><span>02</span><h3>Book</h3><p>Choose an available slot for your bike or car.</p></article>
+  <article class="feature"><span>03</span><h3>Pay & go</h3><p>Get an automatic receipt when your parking ends.</p></article>
+</div>
+{% endblock %}

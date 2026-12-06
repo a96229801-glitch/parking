@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Receipt{% endblock %}
+{% block content %}
+<div class="receipt">
+  <div class="receipt-top"><span class="brand-icon">P</span><span class="eyebrow">PARKEASE · PARKING RECEIPT</span><h1>{% if booking.status=='ACTIVE' %}Booking confirmed{% else %}Thank you for parking{% endif %}</h1><p>Booking #{{ booking.booking_id }}</p></div>
+  <div class="receipt-row"><span>Customer</span><b>{{ booking.name }}</b></div>
+  <div class="receipt-row"><span>Vehicle</span><b>{{ booking.vehicle_no }} · {{ booking.vehicle_type }}</b></div>
+  <div class="receipt-row"><span>Parking slot</span><b>{{ booking.slot_id }}</b></div>
+  <div class="receipt-row"><span>Entry time</span><b>{{ booking.entry_time }}</b></div>
+  <div class="receipt-row"><span>Exit time</span><b>{{ booking.exit_time or 'Not exited yet' }}</b></div>
+  <div class="receipt-row"><span>Status</span><b>{{ booking.status }}</b></div>
+  <div class="receipt-total"><span>Total charges</span><strong>₹{{ booking.charges }}</strong></div>
+  {% if booking.payment_method %}<p class="muted">Payment method: {{ booking.payment_method }}</p>{% endif %}
+  <button class="btn secondary full no-print" onclick="window.print()">Print receipt</button>
+  <a class="btn primary full no-print" href="{{ url_for('index') }}">Back to home</a>
+</div>
+{% endblock %}

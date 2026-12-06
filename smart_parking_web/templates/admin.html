@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<div class="dashboard-head"><div><span class="eyebrow">CONTROL CENTRE</span><h1>Admin dashboard</h1><p>Overview of your parking facility.</p></div><a class="btn secondary" href="{{ url_for('admin_logout') }}">Log out</a></div>
+<div class="stats admin-stats">
+  <div class="stat-card"><span class="stat-icon green">✓</span><div><strong>{{ stats.available }}</strong><small>Available slots</small></div></div>
+  <div class="stat-card"><span class="stat-icon orange">▣</span><div><strong>{{ stats.occupied }}</strong><small>Occupied slots</small></div></div>
+  <div class="stat-card"><span class="stat-icon blue">↗</span><div><strong>{{ stats.active }}</strong><small>Active bookings</small></div></div>
+  <div class="stat-card"><span class="stat-icon purple">₹</span><div><strong>₹{{ stats.today_revenue }}</strong><small>Today's revenue</small></div></div>
+</div>
+<div class="admin-links">
+  <a href="{{ url_for('search_booking') }}">🔎 Search booking</a>
+  <a href="{{ url_for('payments') }}">▤ Customer payments</a>
+  <a href="{{ url_for('revenue') }}">₹ Daily revenue report</a>
+</div>
+<section class="table-card"><h2>Recent bookings</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>Customer</th><th>Vehicle</th><th>Slot</th><th>Entry</th><th>Status</th></tr></thead><tbody>
+{% for r in recent %}<tr><td><a href="{{ url_for('receipt', booking_id=r.booking_id) }}">#{{ r.booking_id }}</a></td><td>{{ r.name }}</td><td>{{ r.vehicle_no }} <small>{{ r.vehicle_type }}</small></td><td>{{ r.slot_id }}</td><td>{{ r.entry_time }}</td><td><span class="pill">{{ r.status }}</span></td></tr>{% else %}<tr><td colspan="6">No bookings yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

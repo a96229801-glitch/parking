@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Daily revenue{% endblock %}
+{% block content %}
+<div class="page-head"><span class="eyebrow">ADMIN REPORT</span><h1>Daily revenue report</h1><p>View recorded parking and membership payments by date.</p></div>
+<form method="get" class="form-card compact"><label>Select date<input type="date" name="date" value="{{ selected_date }}"></label><button class="btn primary full">Generate report</button></form>
+<section class="table-card"><h2>Revenue · {{ selected_date }}</h2><div class="table-wrap"><table><thead><tr><th>Payment type</th><th>Transactions</th><th>Collected</th></tr></thead><tbody>
+{% set total = namespace(value=0) %}
+{% for r in totals %}<tr><td>{{ r.payment_type }}</td><td>{{ r.transactions }}</td><td>₹{{ r.total }}</td></tr>{% set total.value = total.value + r.total %}{% endfor %}
+<tr class="total-row"><td colspan="2">Total collected</td><td>₹{{ total.value }}</td></tr>
+</tbody></table></div></section>
+{% endblock %}

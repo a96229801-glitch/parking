@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Exit parking{% endblock %}
+{% block content %}
+<div class="page-head"><span class="eyebrow">COMPLETE YOUR VISIT</span><h1>Exit & generate receipt</h1><p>Enter your registered vehicle number to calculate the parking bill.</p></div>
+<form method="post" class="form-card">
+  <label>Vehicle registration number<input name="vehicle_no" required placeholder="UP15AB1234"></label>
+  <label>Payment method<select name="payment_method"><option value="CASH">Cash</option><option value="UPI">UPI</option><option value="CARD">Card</option></select></label>
+  <button class="btn primary full">Calculate bill & finish parking</button>
+  <small class="muted">For membership customers, the hourly parking charge is zero while membership is active.</small>
+</form>
+{% endblock %}

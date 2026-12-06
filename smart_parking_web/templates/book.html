@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Book a slot{% endblock %}
+{% block content %}
+<div class="page-head"><span class="eyebrow">RESERVE YOUR SPACE</span><h1>Book a parking slot</h1><p>Register your vehicle first. Available slots are shown below.</p></div>
+<div class="slot-grid">{% for slot in slots %}
+  <div class="slot {{ 'occupied' if slot.status=='OCCUPIED' else 'available' }}"><b>{{ "%02d"|format(slot.slot_id) }}</b><small>{{ slot.status }}</small></div>
+{% endfor %}</div>
+<form method="post" class="form-card">
+  <label>Vehicle registration number<input name="vehicle_no" required placeholder="UP15AB1234"></label>
+  <label>Choose available slot<select name="slot_id" required><option value="">Select slot</option>{% for slot in slots if slot.status=='AVAILABLE' %}<option value="{{ slot.slot_id }}">Slot {{ slot.slot_id }}</option>{% endfor %}</select></label>
+  <button class="btn primary full">Confirm parking booking</button>
+</form>
+{% endblock %}

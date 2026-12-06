@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Search booking{% endblock %}
+{% block content %}
+<div class="page-head"><span class="eyebrow">ADMIN TOOL</span><h1>Search booking</h1><p>Find a booking using its unique booking ID.</p></div>
+<form method="post" class="form-card compact"><label>Booking ID<input type="number" name="booking_id" min="1" required placeholder="e.g. 1001"></label><button class="btn primary full">Search booking</button></form>
+{% if booking %}<section class="table-card"><h2>Booking #{{ booking.booking_id }}</h2><div class="details-grid">
+{% for label,value in [('Customer',booking.name),('Phone',booking.phone),('Vehicle',booking.vehicle_no),('Vehicle type',booking.vehicle_type),('Slot',booking.slot_id),('Entry',booking.entry_time),('Exit',booking.exit_time or 'Not exited'),('Charges','₹'+booking.charges|string),('Status',booking.status)] %}
+<div><small>{{ label }}</small><b>{{ value }}</b></div>{% endfor %}
+</div></section>{% endif %}
+{% endblock %}

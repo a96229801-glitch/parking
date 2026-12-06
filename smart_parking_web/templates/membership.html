@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Membership{% endblock %}
+{% block content %}
+<div class="page-head"><span class="eyebrow">PARK MORE, SAVE MORE</span><h1>Membership plans</h1><p>Renewals start after your current membership expires.</p></div>
+<div class="plan-grid">
+  <article class="plan"><span class="eyebrow">7 DAYS</span><h2>Weekly</h2><p>Bike <b>₹300</b> · Car <b>₹700</b></p></article>
+  <article class="plan featured"><span class="eyebrow">30 DAYS</span><h2>Monthly</h2><p>Bike <b>₹900</b> · Car <b>₹2,000</b></p></article>
+</div>
+<form method="post" class="form-card">
+  <label>Registered vehicle number<input name="vehicle_no" required placeholder="UP15AB1234"></label>
+  <label>Membership plan<select name="plan" required><option value="WEEKLY">Weekly - 7 days</option><option value="MONTHLY">Monthly - 30 days</option></select></label>
+  <label>Payment method<select name="payment_method"><option value="CASH">Cash</option><option value="UPI">UPI</option><option value="CARD">Card</option></select></label>
+  <button class="btn primary full">Purchase / renew membership</button>
+</form>
+{% endblock %}

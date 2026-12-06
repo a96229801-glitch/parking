@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Payment records{% endblock %}
+{% block content %}
+<div class="page-head"><span class="eyebrow">ADMIN TOOL</span><h1>Customer payment records</h1><p>Search by registered vehicle number.</p></div>
+<form method="get" class="form-card compact"><label>Vehicle number<input name="vehicle_no" value="{{ vehicle_no }}" required placeholder="UP15AB1234"></label><button class="btn primary full">Find payments</button></form>
+{% if customer %}<section class="table-card"><h2>{{ customer.name }} · {{ customer.vehicle_no }}</h2><div class="table-wrap"><table><thead><tr><th>Payment ID</th><th>Booking ID</th><th>Amount</th><th>Type</th><th>Method</th><th>Date</th></tr></thead><tbody>
+{% for p in records %}<tr><td>{{ p.payment_id }}</td><td>{{ p.booking_id or '—' }}</td><td>₹{{ p.amount }}</td><td>{{ p.payment_type }}</td><td>{{ p.payment_method }}</td><td>{{ p.payment_time }}</td></tr>{% else %}<tr><td colspan="6">No payment records found.</td></tr>{% endfor %}
+</tbody></table></div></section>{% endif %}
+{% endblock %}

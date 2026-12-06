@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}
+{% block content %}
+<div class="page-head"><span class="eyebrow">NEW CUSTOMER</span><h1>Register your vehicle</h1><p>Enter your details to start using ParkEase.</p></div>
+<form method="post" class="form-card">
+  <label>Full name<input name="name" required maxlength="80" placeholder="e.g. Aarav Sharma"></label>
+  <label>Phone number<input name="phone" maxlength="20" placeholder="Your contact number"></label>
+  <label>Vehicle registration number<input name="vehicle_no" required maxlength="25" placeholder="e.g. UP15AB1234"></label>
+  <label>Vehicle type<select name="vehicle_type" required><option value="">Select vehicle</option><option value="BIKE">Bike</option><option value="CAR">Car</option></select></label>
+  <button class="btn primary full">Create customer account</button>
+</form>
+{% endblock %}
