@@ -18,8 +18,10 @@ dbconfig = {
     "database": os.environ.get("DB_NAME", "parkingdb"),
     "port": int(os.environ.get("DB_PORT", "3306")),
     "ssl_disabled": False,
+    "ssl_ca": "/etc/ssl/certs/ca-certificates.crt",
     "ssl_verify_cert": True,
     "ssl_verify_identity": True,
+    "use_pure": True,
 }
 pool = None
 def get_pool():
