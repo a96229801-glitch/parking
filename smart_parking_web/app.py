@@ -17,9 +17,11 @@ dbconfig = {
     "password": os.environ.get("DB_PASSWORD", ""),
     "database": os.environ.get("DB_NAME", "parkingdb"),
     "port": int(os.environ.get("DB_PORT", "3306")),
+    "ssl_disabled": False,
+    "ssl_verify_cert": True,
+    "ssl_verify_identity": True,
 }
 pool = None
-
 def get_pool():
     global pool
     if pool is None:
