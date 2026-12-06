@@ -301,7 +301,7 @@ def membership():
                         (customer["customer_id"], amount, method))
             conn.commit()
             flash(f"Membership #{membership_id} paid. Valid from {start} to {end}.", "success")
-            return redirect(url_for("payments", vehicle_no=vehicle_no))
+            return redirect(url_for("index"))
         except Exception:
             conn.rollback()
             raise
